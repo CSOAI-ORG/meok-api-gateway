@@ -1,78 +1,30 @@
-# Meok Api Gateway
+# MEOK API Gateway — release HOLD (research source)
 
-[![MEOK AI Labs](https://img.shields.io/badge/MEOK-AI%20Labs-667eea)](https://meok.ai)
-[![CSOAI — Measurement, not certification](https://img.shields.io/badge/CSOAI-Measurement%2C%20not%20certification-16a34a)](https://councilof.ai/board/)
-[![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![PyPI](https://img.shields.io/badge/PyPI-Install-3775a9)](https://pypi.org/project/meok_api_gateway/)
+**Status: NOT_READY. This repository is not approved for public customer routing, billing, attestations or compliance claims.**
 
-> MEOK Universal MCP Gateway — api
+This repository holds historical gateway prototypes under the MEOK / CSOAI research estate. Its source is **not proof** that api.meok.ai currently routes to this repository or a particular deployed revision. The production hostname, tunnel, origin and actual release chain must be independently established by authorised infrastructure owners.
 
-MEOK Universal MCP Gateway — api.meok.ai routes /v1/<slug>/<tool> to any of 47 MCPs with bearer-token auth, quota counting, signed attestations, Stripe Meter usage events. MIT.
+The historical source contains development-only identity, quota, metering, response-signing and proxy logic which has not passed owner security acceptance. The source observation is not a claim that this prototype is currently deployed or exploited. Detailed review and test evidence remain in the existing private Council operations record.
 
----
+This **draft quarantine** returns HTTP 503 before Edge calls or Express customer proxy routes can reach an upstream or bill. The Edge and Express health routes report NOT_READY, and the root listing identifies disabled customer routing. Original prototype logic remains readable for the security owner; do not remove these holds to activate it.
 
-## 🚀 Quick Start
+## Production acceptance, existing owners only
 
-```bash
-# Install via pip
-pip install meok_api_gateway
+1. Bind the public hostname to exact DNS/tunnel/route, origin account, deployed source revision and owner before any production change.
+2. Implement issuer-verified customer identity with audience, expiry, revocation, per-tool scope, human/agent mandates and safe bearer removal on forwarding.
+3. Enforce durable atomic quotas, scoped billing, settlement reconciliation and independent delivered-bytes and recipient receipts; never equate a metering log with payment.
+4. Use source-pinned, independent verifiable signatures and disclosures. A gateway-generated HMAC is not a public safety or compliance certification.
+5. Perform no-network unit tests and approved sandbox negative controls for forged/expired bearer, replay, quota concurrency, cross-tenant scope, no settlement/unknown delivery, credential leakage and response failure.
+6. Obtain an authorised security release decision and re-run protected CI. This research PR is not deployment approval.
 
-# Or install via Smithery
-npx -y @smithery/cli@latest install meok-api-gateway --client claude
-```
+## Offline regression
 
-## ✨ Features
+For Node.js 22 or later, without installing dependencies:
 
-- MCP protocol compliant
-- Easy installation
-- Well-documented API
-- Production-ready
-- Active maintenance
+    node --experimental-strip-types --test tests/security-hold.test.mjs
 
-## 📖 Documentation
+These controls verify fail-closed responses, no outbound fetch in the Edge handler, Express source guard ordering and honest health metadata. They do not establish actual live routing, production security or qualified customer use.
 
-- [Full Documentation](https://docs.meok.ai/meok-api-gateway)
-- [API Reference](https://api.meok.ai)
-- [EU AI Act Compliance Guide](https://councilof.ai/compliance)
+## Licence
 
-## 🛡️ Compliance
-
-This MCP server is built with **EU AI Act compliance** built-in:
-
-- ✅ Article 9 — Risk Management System
-- ✅ Article 13 — Transparency & Instructions for Use
-- ✅ Article 15 — Bias Detection & Testing
-- ✅ Article 26 — FRIA Support (where applicable)
-- ✅ Article 50 — AI Content Watermarking (where applicable)
-
-Need help getting compliant? **[Book a free 15-min diagnostic →](https://cal.com/csoai/august-audit)**
-
-## 🏢 Enterprise
-
-Need custom development, SLA guarantees, or white-label deployment?
-
-- **Pro:** $99/mo — Full MCP suite + EU AI Act tracking
-- **Enterprise:** $499/mo — Custom dev + SLA + Dedicated support
-
-[View Pricing →](https://councilof.ai/pricing) | [Contact Sales →](mailto:sales@csoai.org)
-
-## 🤝 Part of the MEOK Ecosystem
-
-This server is part of the **[MEOK AI Labs](https://meok.ai)** ecosystem — 300+ MCP servers for sovereign AI governance.
-
-| Domain | Purpose |
-|--------|---------|
-| [councilof.ai](https://councilof.ai) | EU AI Act compliance marketplace |
-| [safetyof.ai](https://safetyof.ai) | AI safety & monitoring |
-| [meok.ai](https://meok.ai) | Sovereign AI platform |
-| [cobolbridge.ai](https://cobolbridge.ai) | Legacy modernization |
-
-## 📜 License
-
-MIT © [CSOAI-ORG](https://github.com/CSOAI-ORG)
-
----
-
-<p align="center">
-  <sub>Built with 💜 by <a href="https://meok.ai">MEOK AI Labs</a> · UK Companies House 16939677</sub>
-</p>
+MIT. Repository owner CSOAI-ORG. [Council of AI](https://councilof.ai/) carries measurement evidence, not certification.

@@ -1,0 +1,25 @@
+name: Gateway security hold negative controls
+on:
+  pull_request:
+    paths:
+      - "api/**"
+      - "server.js"
+      - "README.md"
+      - "tests/security-hold.test.mjs"
+      - ".github/workflows/gateway-security-hold.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline-hold:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Offline negative controls - no credentials or network calls
+        run: node --experimental-strip-types --test tests/security-hold.test.mjs

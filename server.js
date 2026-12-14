@@ -73,6 +73,18 @@ const verifySovereignIdentity = (req, res, next) => {
     }
 };
 
+// SECURITY_HOLD: before development bearer matching and before every proxy,
+// block all customer calls, billing events and local service side effects.
+app.use((req, res, next) => {
+    if (req.method === 'OPTIONS' || req.path === '/health' || req.path === '/api/health') return next();
+    res.set('Cache-Control', 'no-store');
+    return res.status(503).json({
+        error: 'gateway_not_activated',
+        state: 'HOLD_UNVERIFIED_CUSTOMER_IDENTITY_AND_BILLING',
+        customer_routing_active: false,
+        billing_active: false
+    });
+});
 app.use(verifySovereignIdentity);
 
 // Error Handling for Proxy
@@ -198,8 +210,9 @@ app.use('/api/council-hub', createProxyMiddleware({
 
 // Health Check Endpoint for OS Frontends
 app.get('/health', (req, res) => {
-    res.json({
-        status: 'online',
+    res.status(503).set('Cache-Control', 'no-store').json({
+        status: 'not_ready',
+        customer_routing_active: false,
         paradigm: 'MEOK ONE / DEFONEOS',
         version: 'Step 3.5',
         modules: [
@@ -209,7 +222,7 @@ app.get('/health', (req, res) => {
             'knowledge-core', 'vlm-vision',
             'mesh', 'smb', 'work', 'council-hub'
         ],
-        billing: 'active (Stripe Metering)'
+        billing: 'not_available'
     });
 });
 
