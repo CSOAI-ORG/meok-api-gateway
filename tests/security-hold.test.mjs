@@ -64,7 +64,8 @@ test("Express hold comes before dev bearer validation and every proxy", () => {
 
 test("Express health reports 503, not live billing or online success", () => {
   const src = readFileSync(new URL("../server.js", import.meta.url), "utf8");
-  const health = src.slice(src.indexOf("app.get('/health'"));
+  const health = src.slice(src.indexOf("app.get(['/health', '/api/health']"));
+  assert.match(src, /app\.get\(\[\x27\/health\x27, \x27\/api\/health\x27\]/);
   assert.match(health, /res\.status\(503\)/);
   assert.match(health, /status: 'not_ready'/);
   assert.match(health, /billing: 'not_available'/);

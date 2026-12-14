@@ -209,7 +209,7 @@ app.use('/api/council-hub', createProxyMiddleware({
 }));
 
 // Health Check Endpoint for OS Frontends
-app.get('/health', (req, res) => {
+app.get(['/health', '/api/health'], (req, res) => {
     res.status(503).set('Cache-Control', 'no-store').json({
         status: 'not_ready',
         customer_routing_active: false,
@@ -227,6 +227,6 @@ app.get('/health', (req, res) => {
 });
 
 app.listen(PORT, '0.0.0.0', () => {
-    console.log(`🚀 MEOK ONE Unified Gateway running on http://0.0.0.0:${PORT}`);
-    console.log(`🛡️ Absorbing and routing all sovereign microservices...`);
+    console.log('MEOK gateway scaffold started — customer routes NOT_READY');
+    console.log('Security HOLD: no approved customer routing, billing or attestation.');
 });
