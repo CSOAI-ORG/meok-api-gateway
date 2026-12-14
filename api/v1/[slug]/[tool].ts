@@ -215,6 +215,16 @@ async function resolveToken(token: string): Promise<CustomerInfo | null> {
 
 // ── Main handler ────────────────────────────────────────────────────────────
 export default async function handler(req: Request): Promise<Response> {
+  // SECURITY_HOLD: no issuer-verified customer identity, revocation, durable
+  // quota/settlement or independently checkable response receipt is configured.
+  // Never use a bearer string or an upstream HTTP 200 as proof of authority.
+  // This does not establish which source currently serves the public domain.
+  return json({
+    error: "gateway_not_activated",
+    state: "HOLD_UNVERIFIED_IDENTITY_METERING_AND_RECEIPT",
+    customer_routing_active: false,
+    billing_active: false,
+  }, 503);
   const url = new URL(req.url);
   const parts = url.pathname.split("/").filter(Boolean);
 
